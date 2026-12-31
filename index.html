@@ -4,20 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#21000F">
-  <meta name="description" content="Amor com Putaria — Jogo de verdade ou desafio íntimo para casais. Versão 1.4 completa.">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Amor c/ Putaria">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
-  <link rel="apple-touch-icon" href="icons/icon-180.svg">
-  <title>Amor com Putaria — v1.4</title>
+  <title>Amor com Putaria</title>
   <style>
     body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#21000F;color:#fff;font-family:system-ui,sans-serif}
-    .box{text-align:center;padding:24px;max-width:90vw}
+    .box{text-align:center;padding:24px}
     .spin{width:48px;height:48px;border:3px solid #C90048;border-top-color:transparent;border-radius:50%;margin:0 auto 16px;animation:s .8s linear infinite}
     @keyframes s{to{transform:rotate(360deg)}}
-    small{opacity:.7;display:block;margin-top:8px;word-break:break-all}
   </style>
 </head>
 <body>
@@ -25,39 +17,22 @@
   <script>
   (async function(){
     const msg=document.getElementById('msg');
-    const n=15;
-    const bases=[
-      '',
-      'https://raw.githubusercontent.com/lanzoniluizfelipe-ctrl/amor-com-putaria/main/'
+    const urls=[
+      'https://raw.githubusercontent.com/lanzoniluizfelipe-ctrl/jogos-do-casal/main/Amor-com-Putaria-CORRIGIDO.html',
+      'https://cdn.jsdelivr.net/gh/lanzoniluizfelipe-ctrl/jogos-do-casal@main/Amor-com-Putaria-CORRIGIDO.html'
     ];
     let lastErr=null;
-    for(const base of bases){
+    for(const u of urls){
       try{
-        const urls=[];
-        for(let i=0;i<n;i++) urls.push(base+'chunks/t'+i+'.txt?v=14g');
-        const parts=await Promise.all(urls.map(async u=>{
-          const r=await fetch(u,{cache:'no-store'});
-          if(!r.ok) throw new Error('HTTP '+r.status+' em '+u);
-          return r.text();
-        }));
-        const b64=parts.join('').replace(/\s/g,'');
-        if(b64.length<1000) throw new Error('base64 curto: '+b64.length);
-        const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
-        if(typeof DecompressionStream==='undefined'){
-          msg.textContent='Navegador sem suporte. Use Chrome ou Safari recente.';
-          return;
-        }
-        const stream=new Response(bin).body.pipeThrough(new DecompressionStream('gzip'));
-        const html=await new Response(stream).text();
-        if(!html.includes('<!doctype') && !html.includes('<html')) throw new Error('HTML inválido após descompressão');
+        const r=await fetch(u+'?v=1',{cache:'no-store'});
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        const html=await r.text();
+        if(html.length<1000 || !html.includes('<html')) throw new Error('conteúdo inválido');
         document.open(); document.write(html); document.close();
         return;
-      }catch(e){
-        lastErr=e;
-        console.warn('tentativa falhou',base,e);
-      }
+      }catch(e){ lastErr=e; console.warn(u,e); }
     }
-    msg.innerHTML='Falha ao carregar.<br><small>'+(lastErr?lastErr.message:'erro desconhecido')+'</small><br><small>Tente recarregar ou limpar o cache do navegador.</small>';
+    msg.innerHTML='Falha ao carregar.<br><small>'+(lastErr?lastErr.message:'')+'</small>';
   })();
   </script>
 </body>
