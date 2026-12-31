@@ -25,8 +25,9 @@
   (async function(){
     const msg=document.getElementById('msg');
     try{
+      const n=16;
       const urls=[];
-      for(let i=0;i<8;i++) urls.push('chunks/p'+i+'.txt?v=14c');
+      for(let i=0;i<n;i++) urls.push('chunks/t'+i+'.txt?v=14d');
       const parts=await Promise.all(urls.map(u=>fetch(u)));
       for(const r of parts) if(!r.ok) throw new Error('HTTP '+r.status);
       const texts=await Promise.all(parts.map(r=>r.text()));
