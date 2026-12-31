@@ -26,9 +26,9 @@
     const msg=document.getElementById('msg');
     try{
       const urls=[];
-      for(let i=0;i<4;i++) urls.push('chunks/c'+i+'.txt?v=14b');
+      for(let i=0;i<8;i++) urls.push('chunks/p'+i+'.txt?v=14c');
       const parts=await Promise.all(urls.map(u=>fetch(u)));
-      for(const r of parts) if(!r.ok) throw new Error('HTTP '+r.status+' em '+r.url);
+      for(const r of parts) if(!r.ok) throw new Error('HTTP '+r.status);
       const texts=await Promise.all(parts.map(r=>r.text()));
       const b64=texts.join('').trim();
       const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
