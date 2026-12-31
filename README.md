@@ -1,36 +1,40 @@
 # Amor com Putaria — v1.4
 
-Jogo de **Verdade ou Desafio** para casais, 100% offline (um único arquivo HTML).
+Jogo de **verdade ou desafio** íntimo para casais (+18).  
+Versão completa, pronta para rodar como site e **instalar na tela inicial** do celular (PWA).
 
-## Jogar agora
+## Link do site
 
-1. Abra o arquivo [`index.html`](./index.html) no navegador (Chrome/Safari no celular funciona bem).
-2. Ou use o GitHub Pages (Settings → Pages → Deploy from branch `main` / root).
+**https://lanzoniluizfelipe-ctrl.github.io/amor-com-putaria/**
 
-## O que tem
+(Ative o GitHub Pages se ainda não estiver: Settings → Pages → Deploy from branch `main` / pasta `/`.)
 
-- **960 conteúdos**: 120 perguntas + 120 desafios em cada nível (Leve, Quente, Difícil, Extremo)
-- Sorteio **inteligente por gênero** (ela / ele / ambos)
-- Participantes com nomes e gênero editáveis
-- Banco administrável: editar, excluir, ativar/desativar, favoritar
-- Filtros por grupo (Oral, Anal, Sexo, Gozadas, Dominação, etc.)
-- Histórico, estatísticas, export/import JSON
-- Funciona sem internet (localStorage)
+## Instalar no celular
 
-## Como instalar no celular
+### Android (Chrome)
+1. Abra o link do site.
+2. Menu (⋮) → **Instalar aplicativo** ou **Adicionar à tela inicial**.
 
-1. Baixe o `index.html`
-2. Abra no Chrome
-3. Menu ⋮ → **Adicionar à tela inicial**
+### iPhone (Safari)
+1. Abra o link no Safari.
+2. Compartilhar → **Adicionar à Tela de Início**.
+
+## O que vem pronto
+
+- 480 perguntas + 480 desafios (Leve / Quente / Difícil / Extremo)
+- Destinatário inteligente: Ela / Ele / Ambos
+- Participantes com nome, apelido, gênero e cor
+- Favoritos, histórico, estatísticas, pesquisa
+- Criar/editar conteúdo próprio
+- Filtros por grupo
+- Exportar / importar backup JSON
+- Funciona **offline** (service worker)
+- Tema vinho escuro, responsivo
 
 ## Privacidade
 
-Tudo fica só no seu aparelho. Nenhum dado vai para servidor.
-
-## Versão
-
-**1.4** — banco expandido e classificado por destinatário.
+Tudo fica no **localStorage** do aparelho. Nenhum dado é enviado para servidor.
 
 ---
 
-Feito para uso particular entre adultos que se consentem.
+Feito para casais. Divirtam-se com respeito e consentimento. 🔥
