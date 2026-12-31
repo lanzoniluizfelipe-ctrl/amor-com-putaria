@@ -8,51 +8,40 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Amor c/ Putaria">
-  <meta name="application-name" content="Amor com Putaria">
-  <meta name="mobile-web-app-capable" content="yes">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
   <link rel="apple-touch-icon" href="icons/icon-180.svg">
   <title>Amor com Putaria — v1.4</title>
   <style>
-    body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;
-      background:#21000F;color:#fff;font-family:system-ui,sans-serif}
+    body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#21000F;color:#fff;font-family:system-ui,sans-serif}
     .box{text-align:center;padding:24px}
-    .spin{width:48px;height:48px;border:3px solid #C90048;border-top-color:transparent;
-      border-radius:50%;margin:0 auto 16px;animation:s 0.8s linear infinite}
+    .spin{width:48px;height:48px;border:3px solid #C90048;border-top-color:transparent;border-radius:50%;margin:0 auto 16px;animation:s .8s linear infinite}
     @keyframes s{to{transform:rotate(360deg)}}
-    a{color:#ff7aa8}
   </style>
 </head>
 <body>
-  <div class="box">
-    <div class="spin"></div>
-    <p id="msg">Carregando o jogo…</p>
-  </div>
+  <div class="box"><div class="spin"></div><p id="msg">Carregando o jogo…</p></div>
   <script>
-  (async function () {
-    const msg = document.getElementById('msg');
-    const TOTAL = 38;
-    try {
-      const urls = [];
-      for (let i = 0; i < TOTAL; i++) urls.push('chunks/s' + i + '.txt?v=14');
-      const parts = await Promise.all(urls.map(u => fetch(u)));
-      for (const r of parts) if (!r.ok) throw new Error('HTTP ' + r.status);
-      const texts = await Promise.all(parts.map(r => r.text()));
-      const b64 = texts.join('').trim();
-      const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-      if (typeof DecompressionStream === 'undefined') {
-        msg.textContent = 'Navegador sem suporte. Use Chrome ou Safari recente.';
+  (async function(){
+    const msg=document.getElementById('msg');
+    try{
+      const urls=[];
+      for(let i=0;i<4;i++) urls.push('chunks/c'+i+'.txt?v=14b');
+      const parts=await Promise.all(urls.map(u=>fetch(u)));
+      for(const r of parts) if(!r.ok) throw new Error('HTTP '+r.status+' em '+r.url);
+      const texts=await Promise.all(parts.map(r=>r.text()));
+      const b64=texts.join('').trim();
+      const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+      if(typeof DecompressionStream==='undefined'){
+        msg.textContent='Navegador sem suporte. Use Chrome ou Safari recente.';
         return;
       }
-      const stream = new Response(bin).body.pipeThrough(new DecompressionStream('gzip'));
-      const html = await new Response(stream).text();
-      document.open();
-      document.write(html);
-      document.close();
-    } catch (e) {
+      const stream=new Response(bin).body.pipeThrough(new DecompressionStream('gzip'));
+      const html=await new Response(stream).text();
+      document.open(); document.write(html); document.close();
+    }catch(e){
       console.error(e);
-      msg.innerHTML = 'Falha ao carregar. Recarregue a página.<br><small>' + e.message + '</small>';
+      msg.innerHTML='Falha ao carregar. Recarregue.<br><small>'+e.message+'</small>';
     }
   })();
   </script>
