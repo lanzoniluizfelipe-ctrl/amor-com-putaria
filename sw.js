@@ -1,5 +1,5 @@
 /* Amor com Putaria v1.4 — Service Worker */
-const CACHE = 'amor-putaria-v14-1';
+const CACHE = 'amor-putaria-v14-2';
 const ASSETS = [
   './',
   './index.html',
@@ -26,6 +26,11 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  // Never cache chunk files — always fetch fresh
+  if (req.url.includes('/chunks/')) {
+    event.respondWith(fetch(req));
+    return;
+  }
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
