@@ -7,7 +7,14 @@ Versão completa, pronta para rodar como site e **instalar na tela inicial** do 
 
 **https://lanzoniluizfelipe-ctrl.github.io/amor-com-putaria/**
 
-(Ative o GitHub Pages se ainda não estiver: Settings → Pages → Deploy from branch `main` / pasta `/`.)
+> Se o link ainda não abrir o jogo, ative o GitHub Pages:
+> 1. Abra o repositório no GitHub
+> 2. **Settings** → **Pages**
+> 3. Source: **Deploy from a branch**
+> 4. Branch: `main` / pasta `/ (root)`
+> 5. Save
+>
+> Em 1–2 minutos o site fica no ar.
 
 ## Instalar no celular
 
